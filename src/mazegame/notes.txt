@@ -1,0 +1,43 @@
+how to create a distance measurer
+
+we need to calculate the shortest path 
+distance[newRow, newCol] = distance[row, col] + 1;
+distance here is an integer matrix with coordinates row and col of the newrow and newcol postions 
+
+which would be the newRow, newCol = distance[0,0] + 1; 
+
+
+dictionary[end] = (4,4) ==> 
+
+Import random (already done!).
+
+
+
+Loop through every cell in your matrix using nested loops.
+Generate a random number for each cell.
+If the number is below 0.25, make that cell a wall.
+Make sure you don't overwrite your start or end.
+
+explicitly looping through the row and column indexes. get the indexes from row and cols 
+
+for row_index in range(rows):
+    for col_index in range(cols):
+        if random.random() < 0.25:
+            matrix[row_index][col_index] = "#"
+
+for row_index, row in enumerate(matrix):
+    for col_index, col in enumerate(row):
+        matrix[row_index][col_index] = "#"
+
+Also, make sure you call randomize_start_end() once before the while loop so that start and end have initial random coordinates to compare.
+
+how to make sure that start doesn't land on end 
+and make sure that obstacle doesn't land on either start or end 
+
+if random.random() < 0.25:
+    if matrix[row_index][col_index] == "S" or matrix[row_index][col_index] == "E"
+            continue
+        matrix[row_index][col_index] = "#"
+
+
+make the start and exits on either side 
